@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="stylesheet" href="css/styles.css" />
+    <title>Lista de Tareas</title>
+  </head>
+  <body>
+    <!--BLOQUE 1. Encabezado -->
+    <header class="app-header">
+      <div class="header-contenido">
+        <div class="marca">
+          <span class="logo-icon" aria-hidden="true">✓</span>
+          <h1>Lista de Tareas</h1>
+        </div>
+        <button type="button" id="btn-abrir-modal" class="btn-primario">
+          + Nueva Tarea
+        </button>
+      </div>
+    </header>
+
+    <main class="contenedor-principal">
+      <!--BLOQUE 2. Vista de estado vacío (se muestra cuando hay 0 tareas)-->
+      <section id="estado-vacio" class="estado-vacio" hidden>
+        <span class="ilustracion-vacia" aria-hidden="true">📋</span>
+        <h2>!No hay tareas pendientes!</h2>
+        <p>
+          Usa el botón <strong>"+ Nueva Tarea"</strong> para comenza a organizar
+          tu día
+        </p>
+      </section>
+
+      <!--BLOQUE 3. Barra superior de la lista (contenedor y botones de filtro)-->
+      <section id="seccion-tareas" class="seccion-tareas">
+        <div class="barra-superior-lista">
+          <h2>Tareas pendientes ( <span id="contador-tareas">1</span> )</h2>
+          <div class="filtros" role="group" aria-label="Filtrar tareas">
+            <button type="button" class="btn-filtro activo" data-filtro="todas">
+              Todas
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="pendientes">
+              Pendientes
+            </button>
+            <button type="button" class="btn-filtro" data-filtro="completadas">
+              Completadas
+            </button>
+          </div>
+        </div>
+
+        <!--BLOQUE 4. Contenedor de lista y tarjeta de muestra (plantilla visual)-->
+        <ul id="lista-tareas" class="lista-tareas">
+          <li class="tarjeta-tarea">
+            <input
+              type="checkbox"
+              class="check-completar"
+              arial-label="Marcar como completada"
+            />
+            <div class="tarea-cuerpo">
+              <div class="tarea-encabezado">
+                <h3 class="tarea-titulo">Preparar presentacion de historia</h3>
+                <button
+                  type="button"
+                  class="btn-eliminar"
+                  title="Eliminar tarea"
+                >
+                  🗑️
+                </button>
+              </div>
+
+              <div class="tarea-meta">
+                <span>Fecha: 25/11/2026</span>
+                <span>• Categoría: </span>
+                <span class="badge badge-categoria">Estudio</span>
+                <span class="badge badge-alta">Alta Prioridad</span>
+                <span class="badge badge-urgente">Urgente</span>
+              </div>
+              <p class="tarea-desc">
+                Armar diapositivas y repasar los apuntes sobre la revolucion
+              </p>
+            </div>
+          </li>
+        </ul>
+      </section>
+    </main>
+
+    <!--BLOQUE 5. Modal para crear nueva tarea-->
+    <dialog id="modal-tarea" class="modal-formulario" open>  
+
+        <form id="form-tarea" class="form-tarea">
+
+            <fieldset class="grupo-principal">
+
+                <legend>Registrar una nueva Tarea</legend>
+
+                <div class="campo">
+                    <label for="titulo">Titulo de la tarea</label>
+                    <input type="text" id="titulo" placeholder="Ej: Preparar presentación..." required/>
+                </div>
+
+                <div class="campo">
+                    <label for="descripcion">Descripción de la tarea</label>
+                    <textarea id="descripcion" rows="3" placeholder="Detalles o pasos a seguir..."></textarea>
+                </div>
+
+                <div class="campo">
+                    <label for="fecha">Fecha de vencimiento</label>
+                    <input type="date" id="fecha" required/>
+                </div>
+
+                <div class="campo">
+                    <label for="categoria">Categoría</label>
+                    <select id="categoria">
+                        <option value="Trabajo">Trabajo</option>
+                        <option value="Hogar">Hogar</option>
+                        <option value="Estudio" selected>Estudio</option>
+                    </select>
+                </div>
+
+                <fieldset class="grupo-radio">
+                    <legend>Prioridad</legend>
+                    <label class="opcion-inline">
+                        <input type="radio" name="prioridad" value="Baja"/>Baja
+                    </label>
+                    <label class="opcion-inline">
+                        <input type="radio" name="prioridad" value="Media"/>Media
+                    </label>
+                    <label class="opcion-inline">
+                        <input type="radio" name="prioridad" value="Alta"/>Alta
+                    </label>
+                </fieldset>
+
+                <div class="campo">
+                    <label class="opcion-inline">
+                        <input type="checkbox" id="urgente"/>¿Es urgente?
+                    </label>
+                </div>
+
+                <div class="acciones-form">
+                    <button type="button" id="btn-cancelar" class="btn-secundario">Cancelar</button>
+                    <button type="submit" class="btn-primario">Guardar Tarea</button>
+                </div>
+            </fieldset>
+        </form>
+    </dialog>
+  </body>
+</html>

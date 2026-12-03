@@ -1,0 +1,365 @@
+/* 1. Configuracion general (:root, *, html, body*/
+:root {
+    --bg-fondo: #f8fafc;
+    --bg-superficie: #ffffff;
+    --texto-principal: #0f172a;
+    --texto-secundario: #475569;
+    --borde-suave: #e2e8f0;
+    --primario: #0356b6;
+    --primario-hover: #02428c;
+    --peligro: #dc2626;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    background-color: var(--bg-fondo);
+    color: var(--texto-principal);
+    line-height: 1.5;
+}
+
+/* 2. Tipografía y base (h1, h2, p, img, a */
+
+.marca h1{
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.estado-vacio p{
+    color: var(--texto-secundario);
+    margin-top: 0.4rem;
+}
+
+.barra-superior-lista h2{
+    font-size: 1.15rem;
+}
+
+/* 3. Encabezado (header, header-top) */
+.app-header{
+    background-color: var(--bg-superficie);
+    border-bottom: 1px solid var(--border-suave);
+    padding: 1rem 1.5rem;
+}
+
+.header-contenido{
+    max-width: 760px;
+    margin: 0 auto; 
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+}
+
+.logo-icon{
+    background-color: var(--primario);
+    color: var(--bg-superficie);
+    width: 32px;
+    height: 32px;
+    border-radius: 8px;
+    display: grid;
+    place-items: center;
+    font-weight: 800;
+}
+
+.marca{
+    display: flex;
+    align-items: center; 
+    gap: 0.6rem;
+}
+
+/* 4. Navegacion (nav, menu) */
+
+.filtros{
+    display: flex;
+    gap: 0.4rem;
+}
+
+.btn-filtro{
+    background-color: transparent;
+    border: 1px solid var(--borde-suave);
+    color: var(--texto-secundario);
+    padding: 0.35rem 0.85rem;
+    border-radius: 9px;
+    font-size: 0.85rem;
+    cursor: pointer;
+}
+
+.btn-filtro.activo{
+    background-color: var(--primario);
+    color: var(--bg-superficie);
+    border-color: var(--primario);
+}
+
+/* 5. Contenido Principal (main, container) */
+
+.contenedor-principal{
+    max-width: 760px;
+    margin: 2.5rem auto;
+    padding: 0 1.5rem;
+}
+
+/* 6. Secciones (.estado-vacio, .seccion-tareas) */
+
+.estado-vacio{
+    text-align: center; 
+    padding: 4rem 1.5rem;
+    background-color: var(--bg-superficie);
+    border: 1px dashed #cbd5e1;
+    border-radius: 12px;
+}
+
+.ilustracion-vacia{
+    font-size: 3.5rem;
+    margin-bottom: 0.75rem;
+}
+
+.barra-superior-lista{
+    display: flex;
+    justify-content: space-between;
+    align-items: center; 
+    flex-wrap: wrap; 
+    gap: 1rem;
+    margin-bottom: 1.25rem;
+}
+
+.lista-tareas{
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 0.9rem;
+}
+
+/* 7. Componentes( .card, .button, .form) */
+
+.btn-primario,  .btn-secundario{
+    padding: 0.55rem 1.1rem;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 0.9rem;
+    cursor: pointer;
+    border: none;
+    transition: background-color 0.2s ease;
+}
+
+.btn-primario{
+    background-color: var(--primario);      
+    color: var(--bg-superficie)
+}
+
+.btn-primario:hover{
+    background-color: var(--primario-hover);
+}
+
+.btn-secundario{
+    background-color: #e2e8f0;
+    color: var(--texto-principal)
+}
+
+.btn-secundario:hover{
+    background-color: #cbd5e1;
+}
+
+.tarjeta-tarea {
+    background-color: var(--bg-superficie);
+    border: 1px solid var(--borde-suave);
+    border-radius: 10px;
+    padding: 1.1rem 1.25rem;
+    display: flex;
+    align-items: flex-start;
+    gap: 0.9rem;
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04);
+}
+
+.check-completar{
+    width: 19px;
+    height: 19px;
+    margin-top: 3px;
+    accent-color: var(--primario);
+    cursor: pointer;
+}
+
+.tarea-cuerpo{
+    flex: 1;
+}
+
+.tarea-encabezado{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.tarea-titulo{
+    font-weight: 600;
+    font-size: 1.05rem;
+}
+
+.btn-eliminar{
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    opacity: 0.62
+}
+
+.btn-eliminar:hover{
+    opacity: 1;
+}
+
+.tarjeta-tarea.completada{
+    opacity: 0.65;
+}
+
+.tarjeta-tarea.completada .tarea-titulo{
+    text-decoration: line-through;
+    color: var(--texto-secundario);
+}
+
+.tarea-meta{
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    font-size: 0.82rem;
+    color: var(--texto-secundario);
+    margin: 0.35rem 0 0.5rem 0;
+}
+
+.badge{
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-categoria{ background-color: #e2e8f0; color: #334155; }
+.badge-baja     { background-color: #dcfce7; color: #166534; }
+.badge-media    { background-color: #fef3c7; color: #92400e; }
+.badge-alta     { background-color: #fee2e2; color: #991b1b; }
+.badge-urgente  { background-color: #ffedd5; color: #c2410c; }
+
+.tarea-desc{
+    font-size: 0.9rem;
+    color: var(--texto-secundario);
+}
+
+.modal-formulario{
+    margin: auto;
+    border: none;
+    border-radius: 12px;
+    padding: 0;
+    width: 92%;
+    max-width: 440px;
+    box-shadow: 0 20px 25px -5px rgba(0,0,0,0.15);
+}
+
+.modal-formulario::backdrop{
+    background-color: rgba(15,23,42,0.5);
+}
+
+.grupo-principal{
+    border: none;
+    padding: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.95rem
+}
+
+.grupo-principal > legend{
+    font-size: 1.15rem;
+    font-weight: 700;
+    padding-top: 1.25rem;
+    width: 100%;
+    border-bottom: 1px solid var(--borde-suave);
+    padding-bottom: 0.6rem;
+}
+
+.campo{
+    display: flex;
+    flex-direction: column;
+    gap: 0.3rem;
+}
+
+.campo label, .grupo-radio legend{
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--texto-principal);
+}
+
+input[type="text"],
+input[type="date"],
+textarea,
+select{
+    width: 100%;
+    padding: 0.55rem 0.75rem;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+input:focus, textarea:focus,select:focus{
+    outline: 2px solid var(--primario);
+    border-color: transparent;
+}
+
+.grupo-radio{
+    border: 1px solid var(--border-suave);
+    border-radius: 8px;
+    padding: 0.6rem 0.85rem;
+    display: flex; 
+    gap: 1.2rem;
+}
+
+.opcion-inline{
+    display:flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.9rem;
+    cursor: pointer;
+}
+
+.acciones-form{
+    display: flex;
+    justify-content: flex-end;
+    gap: 0.6rem;
+    margin-top: 0.5rem;
+}
+
+/* 8. Pie de Pagina o Footer NA
+
+/* 9. Responsive (@media)*/
+@media(max-width: 600px){
+
+    .header-contenido{
+        flex-direction: column;
+        align-items: stretch;
+        gap: 0.75rem;
+    }
+
+    .marca{
+        justify-content: center;
+    }
+
+    .filtros{
+        width: 100%;
+        justify-content: space-between;
+    }
+
+    .btn-filtro{
+        flex: 1;
+        text-align: center;
+    }
+
+    .acciones-form{
+        flex-direction: column-reverse
+    }
+
+    .acciones-form button{
+        width: 100%;
+    }
+
+}
